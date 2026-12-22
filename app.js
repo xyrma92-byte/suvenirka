@@ -147,7 +147,7 @@ function lineStockText(p, qty){
 
 // ---------- pricing ----------
 function basePrice(p){
-  if (isRetail()) { const rp = CFG.retailPrices || {default:600}; return rp[p.category] ?? rp.default; }
+  if (isRetail()) { const rp = CFG.retailPrices || {default:399}; return rp[p.category] ?? rp.default; }
   return (CFG.prices[p.category] ?? p.price) + (p.twoClasp ? (CFG.twoClaspSurcharge||0) : 0);
 }
 function catPrice(cat){ return isRetail() ? ((CFG.retailPrices||{})[cat] ?? CFG.retailPrices.default) : CFG.prices[cat]; }
@@ -869,7 +869,7 @@ function bindCustomForm(){
 
 // ---------- образец (Заказать образец) ----------
 // Цена: designFee ₽ за каждую новую позицию дизайна + retailPrices ₽ за единицу изделия (серьги — за комплект). Режим опт/розница не влияет.
-function sampleUnit(cat){ const rp = CFG.retailPrices || {default:600}; return rp[cat] ?? rp.default; }
+function sampleUnit(cat){ const rp = CFG.retailPrices || {default:399}; return rp[cat] ?? rp.default; }
 function sampleCalc(types, designs, pmId){
   const lines = Object.entries(types).filter(([c,q]) => CAT_NAME[c] && c !== 'all' && Number(q) > 0).map(([c,q]) => ({category:c, qty:Math.round(Number(q)), unit:sampleUnit(c)}));
   const nd = Math.max(0, Math.round(Number(designs) || 0)), fee = Number(CFG.designFee) || 0;
